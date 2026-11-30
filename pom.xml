@@ -44,7 +44,7 @@
       <spring-security.version>7.0.7</spring-security.version>
       <spring-framework.version>7.0.10</spring-framework.version>
       <jackson2.version>2.21.8</jackson2.version>
-      <jackson3.version>3.1.8</jackson3.version>
+      <jackson3.version>3.1.9</jackson3.version>
 
       <!-- Project Versions-->
       <json-smart.version>2.6.0</json-smart.version>
