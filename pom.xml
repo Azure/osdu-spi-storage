@@ -43,7 +43,7 @@
       <spring-boot.version>4.0.9</spring-boot.version>
       <spring-security.version>7.0.7</spring-security.version>
       <spring-framework.version>7.0.10</spring-framework.version>
-      <jackson2.version>2.21.8</jackson2.version>
+      <jackson2.version>2.21.9</jackson2.version>
       <jackson3.version>3.1.8</jackson3.version>
 
       <!-- Project Versions-->
