@@ -9,6 +9,9 @@
 
 Storage creates, versions, fetches, and deletes OSDU records, and publishes an event for every change so services such as the indexer can follow along.
 
+> [!NOTE]
+> Version 2.0.0 aligns version numbers across the OSDU SPI service repositories. The major bump does not by itself mark a breaking change.
+
 ## At a glance
 
 | | |
