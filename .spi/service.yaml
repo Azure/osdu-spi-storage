@@ -8,7 +8,7 @@ tests:
   acceptance:
     type: maven
     path: storage-acceptance-test
-    mavenArguments: ["-Dtest=!GetAllRecordsTest,!CopyRecordReferencesTest,!CollaborationRecordsRetrieveTest,!CollaborationRecordsSoftDeleteTest,!CollaborationRecordsPurgeTest,!CollaborationUpdateRecordsMetadataTest,!IngestRecordNotFoundTest,!PubsubEndpointTest#should_rejectUndeleteButAllowSoftDelete_whenRecordSuspendedByIncompliantLegalTag", -Dsurefire.failIfNoSpecifiedTests=false, test]
+    mavenArguments: ["-Dtest=!GetAllRecordsTest,!CopyRecordReferencesTest,!Collaboration*,!IngestRecordNotFoundTest,!PubsubEndpointTest#should_rejectUndeleteButAllowSoftDelete_whenRecordSuspendedByIncompliantLegalTag", -Dsurefire.failIfNoSpecifiedTests=false, test]
     timeoutMinutes: 60
     bindings:
       HOST: { source: gateway }
