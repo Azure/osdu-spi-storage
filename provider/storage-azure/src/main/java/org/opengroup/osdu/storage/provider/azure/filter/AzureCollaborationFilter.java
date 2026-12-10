@@ -22,11 +22,12 @@ import jakarta.servlet.ServletRequest;
 import jakarta.servlet.ServletResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import java.io.IOException;
+import java.util.List;
 import org.apache.http.HttpStatus;
 import org.opengroup.osdu.core.common.feature.IFeatureFlag;
 import org.opengroup.osdu.core.common.model.http.AppException;
-import org.opengroup.osdu.storage.util.BaseOsduFilter;
 import org.opengroup.osdu.storage.util.CollaborationContextHelper;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
@@ -36,14 +37,19 @@ import org.springframework.stereotype.Component;
  */
 @Order(9)
 @Component
-public class AzureCollaborationFilter extends BaseOsduFilter implements Filter {
+public class AzureCollaborationFilter implements Filter {
 
     static final String COLLABORATIONS_FEATURE_NAME = "collaborations-enabled";
 
     private final IFeatureFlag featureFlag;
+    private final List<String> excludedPaths;
 
-    public AzureCollaborationFilter(IFeatureFlag featureFlag) {
+    public AzureCollaborationFilter(
+            IFeatureFlag featureFlag,
+            @Value("#{'${collaborationFilter.excludedPaths:info,swagger,health,liveness_check,api-docs}'.split(',')}")
+            List<String> excludedPaths) {
         this.featureFlag = featureFlag;
+        this.excludedPaths = excludedPaths;
     }
 
     @Override
@@ -51,11 +57,17 @@ public class AzureCollaborationFilter extends BaseOsduFilter implements Filter {
             throws IOException, ServletException {
         HttpServletRequest httpRequest = (HttpServletRequest) request;
         if (!Strings.isNullOrEmpty(httpRequest.getHeader(CollaborationContextHelper.X_COLLABORATION_HEADER_NAME))
-                && !isExcludedPath(httpRequest)
+                && !isExcludedEndpoint(httpRequest)
                 && !featureFlag.isFeatureEnabled(COLLABORATIONS_FEATURE_NAME)) {
             // StorageFilter (@Order(8)) turns this into the JSON error response.
             throw new AppException(HttpStatus.SC_LOCKED, "Locked", "Feature is not enabled on this environment");
         }
         chain.doFilter(request, response);
+    }
+
+    // Whole path or path prefix only: a record id such as opendes:well:info must not match "info".
+    private boolean isExcludedEndpoint(HttpServletRequest request) {
+        String path = request.getRequestURI().substring(request.getContextPath().length()).replaceAll("^/+|/+$", "");
+        return excludedPaths.stream().anyMatch(excluded -> path.equals(excluded) || path.startsWith(excluded + "/"));
     }
 }

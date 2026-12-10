@@ -61,8 +61,7 @@ class AzureCollaborationFilterTest {
 
     @BeforeEach
     void setUp() {
-        filter = new AzureCollaborationFilter(featureFlag);
-        ReflectionTestUtils.setField(filter, "excludedPaths", List.of("info", "health", "swagger", "api-docs"));
+        filter = new AzureCollaborationFilter(featureFlag, List.of("info", "health", "swagger", "api-docs"));
         lenient().when(request.getContextPath()).thenReturn("/api/storage/v2");
         lenient().when(request.getRequestURI()).thenReturn("/api/storage/v2/records");
     }
@@ -116,6 +115,35 @@ class AzureCollaborationFilterTest {
     void passesExcludedPathWithHeaderWithoutReadingFlag() throws Exception {
         when(request.getHeader(HEADER)).thenReturn(COLLABORATION);
         when(request.getRequestURI()).thenReturn("/api/storage/v2/info");
+
+        filter.doFilter(request, response, chain);
+
+        verify(chain).doFilter(request, response);
+        verifyNoInteractions(featureFlag);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {
+        "/api/storage/v2/records/opendes:well:info",
+        "/api/storage/v2/records/opendes:well:info:delete",
+        "/api/storage/v2/records/opendes:health:1/versions",
+        "/api/storage/v2/records/versions/opendes:api-docs:1",
+    })
+    void rejectsRecordPathsThatContainAnExcludedWord(String uri) {
+        when(request.getHeader(HEADER)).thenReturn(COLLABORATION);
+        when(request.getRequestURI()).thenReturn(uri);
+        when(featureFlag.isFeatureEnabled("collaborations-enabled")).thenReturn(false);
+
+        AppException e = assertThrows(AppException.class, () -> filter.doFilter(request, response, chain));
+
+        assertEquals(423, e.getError().getCode());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"/api/storage/v2/info", "/api/storage/v2/info/", "/api/storage/v2/api-docs/swagger-config"})
+    void passesExcludedEndpointsWithoutReadingFlag(String uri) throws Exception {
+        when(request.getHeader(HEADER)).thenReturn(COLLABORATION);
+        when(request.getRequestURI()).thenReturn(uri);
 
         filter.doFilter(request, response, chain);
 
