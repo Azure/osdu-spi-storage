@@ -128,6 +128,8 @@ spi service reset storage
 
 **Legal tag compliance runs outside a request.** When Legal marks a tag incompliant, Storage marks the records that carry it deleted. The handler is off unless `AZURE_FEATUREFLAG_LEGALTAGCOMPLIANCEUPDATEENABLED` is `true`. SPI Stack turns it on and subscribes it to `legaltags`, the Service Bus topic Legal publishes to; the Event Grid fed topics get no messages while Event Grid is off. Each message arrives on a Service Bus receiver thread, not an HTTP request, so the handler builds the partition, correlation ID, and user headers from the message body in a thread scope. Code on this path cannot use request-scoped beans such as `JaxRsDpsLog`: one that does throws `ScopeNotActiveException`, the message is abandoned, and after repeated deliveries it is dead-lettered.
 
+**Collaboration is off unless a partition turns it on.** A request with the `x-collaboration` header gets `423 Locked` ("Feature is not enabled on this environment") unless the partition sets the property `collaborations-enabled` to `true`. Upstream removed its own switch for this feature, so `AzureCollaborationFilter` in `provider/storage-azure` puts one back on Azure SPI. The reason is indexing: Storage publishes collaboration changes to `recordstopic-v2`, and nothing on Azure SPI reads that topic yet, so a partition that turns the property on gets records that are stored but never searchable. Requests without the header never check the property. The collaboration tests are excluded from the acceptance run in `.spi/service.yaml` and from the integration suite's `pom.xml` (#111).
+
 ## License
 
 Copyright © Microsoft Corporation

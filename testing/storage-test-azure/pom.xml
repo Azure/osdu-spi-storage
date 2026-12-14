@@ -136,9 +136,6 @@
                             <goal>test</goal>
                         </goals>
                         <configuration>
-                            <excludes>
-                                <exclude>none</exclude>
-                            </excludes>
                             <includes>
                                 <include>**/storage</include>
                             </includes>
@@ -154,6 +151,10 @@
                 </dependencies>
                 <configuration>
                     <trimStackTrace>false</trimStackTrace>
+                    <!-- Azure SPI rejects x-collaboration until a partition sets collaborations-enabled (issue #111). -->
+                    <excludes>
+                        <exclude>**/TestCollaboration*.java</exclude>
+                    </excludes>
                 </configuration>
             </plugin>
         </plugins>
