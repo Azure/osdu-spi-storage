@@ -1,5 +1,27 @@
 # Changelog
 
+## [2.0.1](https://github.com/Azure/osdu-spi-storage/compare/v2.0.0...v2.0.1) (2026-12-18)
+
+
+### 🐛 Bug Fixes
+
+* **azure:** Match collaboration exclusions as whole paths ([490e0f1](https://github.com/Azure/osdu-spi-storage/commit/490e0f111354703f4f78af9d2931d17c0a461505))
+* **azure:** Reject x-collaboration unless the partition opts in ([4883dd0](https://github.com/Azure/osdu-spi-storage/commit/4883dd033c646b0189bda1dcd796c048bb4aee70))
+* **azure:** Reject x-collaboration unless the partition opts in ([ffe2091](https://github.com/Azure/osdu-spi-storage/commit/ffe20914ac8d8b76ed7d07c9aae521b95bf74050))
+
+
+### 🔧 Miscellaneous
+
+* Sync template updates ([0d2c0cc](https://github.com/Azure/osdu-spi-storage/commit/0d2c0ccdefbcb9596f42eafc8c92006117faf0c0))
+* Sync template updates ([e8f25de](https://github.com/Azure/osdu-spi-storage/commit/e8f25de20a75f2b11497221f83e0a5718ec692c4))
+* **template-sync:** Sync template updates (updated 2026-12-11) ([a3e7552](https://github.com/Azure/osdu-spi-storage/commit/a3e75526cc7d37c4ce9013e1e08c9cdc75e3e05e))
+* **template-sync:** Sync template updates (updated 2026-12-18) ([05d23df](https://github.com/Azure/osdu-spi-storage/commit/05d23df16fe82dbd5242dc3555bd122a6fe6b650))
+
+
+### ⚙️ Continuous Integration
+
+* **spi:** Exclude collaboration tests with a glob ([ac17ed0](https://github.com/Azure/osdu-spi-storage/commit/ac17ed022268545ec096c58ca55c66e330abfc4e))
+
 ## [2.0.0](https://github.com/Azure/osdu-spi-storage/compare/v1.4.1...v2.0.0) (2026-12-01)
 
 
