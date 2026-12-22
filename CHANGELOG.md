@@ -1,5 +1,35 @@
 # Changelog
 
+## [2.0.1](https://github.com/Azure/osdu-spi-storage/compare/v2.0.0...v2.0.1) (2026-12-22)
+
+
+### 🐛 Bug Fixes
+
+* **azure:** Match collaboration exclusions as whole paths ([490e0f1](https://github.com/Azure/osdu-spi-storage/commit/490e0f111354703f4f78af9d2931d17c0a461505))
+* **azure:** Reject x-collaboration unless the partition opts in ([4883dd0](https://github.com/Azure/osdu-spi-storage/commit/4883dd033c646b0189bda1dcd796c048bb4aee70))
+* **azure:** Reject x-collaboration unless the partition opts in ([ffe2091](https://github.com/Azure/osdu-spi-storage/commit/ffe20914ac8d8b76ed7d07c9aae521b95bf74050))
+* **openapi:** Correct Storage record response documentation ([5013474](https://github.com/Azure/osdu-spi-storage/commit/50134748f8aa3b07ed4ad669536469c08ba56b75))
+* **openapi:** Correct Storage record response documentation ([eda5bb0](https://github.com/Azure/osdu-spi-storage/commit/eda5bb0ea7c6d4ed5bb7cc4f23cc3b6ee795653a))
+* Sync upstream changes from 50134748 ([f47d49f](https://github.com/Azure/osdu-spi-storage/commit/f47d49f7c3a87d3abe7575d37c5a16553132ff13))
+
+
+### 🔧 Miscellaneous
+
+* Generate filtered upstream tree ([3f33730](https://github.com/Azure/osdu-spi-storage/commit/3f3373055a138749ea1d321edeed0edaa4f16ccb))
+* Sync template updates ([3ed636f](https://github.com/Azure/osdu-spi-storage/commit/3ed636f63a470e07464d84790c6a3233c84394ce))
+* Sync template updates ([0d2c0cc](https://github.com/Azure/osdu-spi-storage/commit/0d2c0ccdefbcb9596f42eafc8c92006117faf0c0))
+* Sync template updates ([e8f25de](https://github.com/Azure/osdu-spi-storage/commit/e8f25de20a75f2b11497221f83e0a5718ec692c4))
+* **template-sync:** Sync template updates (updated 2026-12-11) ([a3e7552](https://github.com/Azure/osdu-spi-storage/commit/a3e75526cc7d37c4ce9013e1e08c9cdc75e3e05e))
+* **template-sync:** Sync template updates (updated 2026-12-18) ([05d23df](https://github.com/Azure/osdu-spi-storage/commit/05d23df16fe82dbd5242dc3555bd122a6fe6b650))
+* **template-sync:** Sync template updates (updated 2026-12-21) ([8a7d381](https://github.com/Azure/osdu-spi-storage/commit/8a7d381fe0acb361ec07b0bb3e96dcfb89e4c226))
+
+
+### ⚙️ Continuous Integration
+
+* **sonar:** Enforce SonarCloud quality gate on merge requests ([7b4be3c](https://github.com/Azure/osdu-spi-storage/commit/7b4be3c23b04555c38cafaf60a1b30e38802f223))
+* **sonar:** Enforce SonarCloud quality gate on merge requests ([cb51035](https://github.com/Azure/osdu-spi-storage/commit/cb510351f180985955de1ef4e2baab3bc87988f5))
+* **spi:** Exclude collaboration tests with a glob ([ac17ed0](https://github.com/Azure/osdu-spi-storage/commit/ac17ed022268545ec096c58ca55c66e330abfc4e))
+
 ## [2.0.0](https://github.com/Azure/osdu-spi-storage/compare/v1.4.1...v2.0.0) (2026-12-01)
 
 
