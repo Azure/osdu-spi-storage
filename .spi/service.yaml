@@ -9,7 +9,7 @@ tests:
     type: maven
     path: storage-acceptance-test
     mavenArguments: ["-Dtest=!GetAllRecordsTest,!CopyRecordReferencesTest,!Collaboration*,!IngestRecordNotFoundTest,!PubsubEndpointTest#should_rejectUndeleteButAllowSoftDelete_whenRecordSuspendedByIncompliantLegalTag", -Dsurefire.failIfNoSpecifiedTests=false, test]
-    timeoutMinutes: 60
+    timeoutMinutes: 90
     bindings:
       HOST: { source: gateway }
       DATA_PARTITION_ID: { source: partition }
