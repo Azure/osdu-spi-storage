@@ -178,7 +178,7 @@ public class RecordApi {
 	@Operation(summary = "${recordApi.getLatestRecordVersion.summary}", description = "${recordApi.getLatestRecordVersion.description}",
 			security = {@SecurityRequirement(name = "Authorization")}, tags = { "records" })
 	@ApiResponses(value = {
-			@ApiResponse(responseCode = "200", description = "Record retrieved successfully.", content = { @Content(schema = @Schema(implementation = String.class)) }),
+			@ApiResponse(responseCode = "200", description = "Record retrieved successfully.", content = { @Content(schema = @Schema(type = "object")) }),
 			@ApiResponse(responseCode = "400", description = "Bad Request",  content = {@Content(schema = @Schema(implementation = AppError.class ))}),
 			@ApiResponse(responseCode = "401", description = "Unauthorized",  content = {@Content(schema = @Schema(implementation = AppError.class ))}),
 			@ApiResponse(responseCode = "403", description = "Forbidden",  content = {@Content(schema = @Schema(implementation = AppError.class ))}),
@@ -299,7 +299,7 @@ public class RecordApi {
 	@Operation(summary = "${recordApi.getSpecificRecordVersion.summary}", description = "${recordApi.getSpecificRecordVersion.description}",
 			security = {@SecurityRequirement(name = "Authorization")}, tags = { "records" })
 	@ApiResponses(value = {
-			@ApiResponse(responseCode = "200", description = "Record retrieved successfully.", content = { @Content(schema = @Schema(implementation = String.class )) }),
+			@ApiResponse(responseCode = "200", description = "Record retrieved successfully.", content = { @Content(schema = @Schema(type = "object")) }),
 			@ApiResponse(responseCode = "400", description = "Bad Request",  content = {@Content(schema = @Schema(implementation = AppError.class ))}),
 			@ApiResponse(responseCode = "401", description = "Unauthorized", content = {@Content(schema = @Schema(implementation = AppError.class ))}),
 			@ApiResponse(responseCode = "403", description = "Forbidden",  content = {@Content(schema = @Schema(implementation = AppError.class ))}),
@@ -345,7 +345,7 @@ public class RecordApi {
 	@Operation(summary = "${recordApi.patchRecord.summary}", description = "${recordApi.patchRecord.description}",
 			security = {@SecurityRequirement(name = "Authorization")}, tags = {"records"})
 	@ApiResponses(value = {
-			@ApiResponse(responseCode = "200", description = "Record patched successfully.", content = {@Content(schema = @Schema(implementation = String.class))}),
+			@ApiResponse(responseCode = "200", description = "Record patched successfully.", content = {@Content(schema = @Schema(type = "object"))}),
 			@ApiResponse(responseCode = "400", description = "Bad Request", content = {@Content(schema = @Schema(implementation = AppError.class))}),
 			@ApiResponse(responseCode = "401", description = "Unauthorized", content = {@Content(schema = @Schema(implementation = AppError.class))}),
 			@ApiResponse(responseCode = "403", description = "Forbidden", content = {@Content(schema = @Schema(implementation = AppError.class))}),
